@@ -1,0 +1,41 @@
+/* Finanças: only what the kit does not cover. Colours come from the --gd-* tokens. */
+
+/* Always four across: at the 1024 px minimum the kit's 4-column grid would fall back to two rows. */
+.fin-strip { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); min-inline-size: 0; }
+.fin-strip .gd-card { padding: 13px 15px; }
+.fin-strip .gd-stat-value { font-size: clamp(18px, 1.95vw, 28px); letter-spacing: -.045em; }
+
+.fin-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block-end: 12px; }
+.fin-toolbar .gd-input { min-block-size: 38px; }
+.fin-search { flex: 1 1 230px; max-inline-size: 360px; }
+.fin-cat { flex: 0 1 220px; }
+
+.fin-total {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  margin-block-start: 6px; padding: 12px 12px 2px; border-block-start: 1px solid var(--gd-line); font-size: 12.5px;
+}
+.fin-total strong { font-size: 16px; }
+
+.fin-subtotals {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+  padding-block-end: 12px; margin-block-end: 8px; border-block-end: 1px solid var(--gd-line);
+}
+
+.fin-history { list-style: none; margin: 0; padding: 0; display: grid; border: 1px solid var(--gd-line); border-radius: 14px; overflow: hidden; }
+.fin-history li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 13px; font-size: 12.5px; }
+.fin-history li + li { border-block-start: 1px solid var(--gd-line); }
+
+/* Selo "3/10" de despesa parcelada, ao lado da descrição. */
+.fin-parcela {
+  flex: none;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+  color: var(--gd-muted);
+  border: 1px solid var(--gd-line);
+}
+.fin-parcelas { inline-size: 96px; }
+.fin-del-all { margin-block-start: 12px; }

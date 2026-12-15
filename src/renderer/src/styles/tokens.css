@@ -1,0 +1,184 @@
+/*
+ * Design tokens. They live on the root element (`.gd-app`) and depend on two attributes:
+ *   data-theme = "claro" | "escuro"      (which text colours and glass tints)
+ *   data-bg    = "preto" | "branco" | "imagem"
+ * Preto is always escuro, Branco is always claro, Imagem uses either (see resolveTone in the contract).
+ * Pages never hardcode colours: use these variables.
+ *
+ * Layer vocabulary (back to front): window -> bar/rail/dock and panel (frame) -> card -> raised / inner.
+ * On a flat colour there is no photo to blur, so the layers are told apart by tint, rim and shadow.
+ */
+
+.gd-app {
+  --gd-font: "Manrope Variable", Manrope, system-ui, sans-serif;
+  --gd-radius-panel: 34px;
+  --gd-radius-card: 20px;
+  --gd-radius-field: 14px;
+  --gd-ease: cubic-bezier(.24, .89, .26, 1);
+
+  /* Accent card: the same solid teal on every background. */
+  --gd-accent-from: #1d7260;
+  --gd-accent-to: #07403a;
+  --gd-accent-glow: #237560;
+}
+
+/* ------------------------------------------------------------------ Preto: #000000, dark tokens */
+.gd-app[data-bg="preto"] {
+  color-scheme: dark;
+  --gd-window: #000000;
+  --gd-ink: #f7f7f8;
+  --gd-muted: #bfbfc5;
+  --gd-line: rgb(255 255 255 / 13%);
+  --gd-grid: rgb(255 255 255 / 15%);
+  --gd-rim: rgb(255 255 255 / 17%);
+  --gd-edge-light: rgb(255 255 255 / 24%);
+  --gd-edge-shade: rgb(0 0 0 / 60%);
+  --gd-gloss: rgb(255 255 255 / 7%);
+  --gd-frame: rgb(255 255 255 / 5.5%);
+  /* Dark and nearly opaque, like Imagem's: the dock floats over page content (light site previews), so a clear
+     tint would leave its white labels unreadable. */
+  --gd-rail: rgb(24 24 27 / 86%);
+  --gd-card: rgb(255 255 255 / 7%);
+  --gd-card-light: rgb(255 255 255 / 5%);
+  --gd-raised: rgb(255 255 255 / 15%);
+  --gd-inner: rgb(255 255 255 / 8.5%);
+  --gd-pill: rgb(0 0 0 / 40%);
+  --gd-surface: #1a1a1d;
+  --gd-track: rgb(255 255 255 / 17%);
+  --gd-primary: #f4f4f5;
+  --gd-primary-ink: #0a0a0b;
+  --gd-pick: #f4f4f5;
+  --gd-pick-ink: #0a0a0b;
+  --gd-coral: #ff9680;
+  --gd-teal: #72ddc2;
+  --gd-ochre: #f2c05a;
+  --gd-blue: #93b9ff;
+  --gd-graph-ink: #e9e9ec;
+  --gd-focus: #8fe6d3;
+  --gd-dark-shadow: 0 0 0;
+  --gd-shadow-raised: inset 0 1px 0 rgb(255 255 255 / 16%);
+  --gd-backdrop: rgb(0 0 0 / 62%);
+}
+
+/* ------------------------------------------------------------------ Branco: #FFFFFF, light tokens */
+.gd-app[data-bg="branco"] {
+  color-scheme: light;
+  --gd-window: #ffffff;
+  --gd-ink: #111113;
+  --gd-muted: #5a5a62;
+  --gd-line: rgb(0 0 0 / 11%);
+  --gd-grid: rgb(0 0 0 / 13%);
+  --gd-rim: rgb(0 0 0 / 12%);
+  --gd-edge-light: rgb(255 255 255 / 100%);
+  --gd-edge-shade: rgb(0 0 0 / 8%);
+  --gd-gloss: rgb(255 255 255 / 75%);
+  --gd-frame: rgb(0 0 0 / 3.6%);
+  --gd-rail: rgb(238 238 241 / 92%);
+  --gd-card: rgb(255 255 255 / 94%);
+  --gd-card-light: rgb(255 255 255 / 60%);
+  --gd-raised: rgb(255 255 255 / 100%);
+  --gd-inner: rgb(0 0 0 / 5%);
+  --gd-pill: rgb(255 255 255 / 70%);
+  --gd-surface: #ffffff;
+  --gd-track: rgb(0 0 0 / 11%);
+  --gd-primary: #111113;
+  --gd-primary-ink: #ffffff;
+  --gd-pick: #ffffff;
+  --gd-pick-ink: #111113;
+  --gd-coral: #a8341f;
+  --gd-teal: #05604b;
+  --gd-ochre: #885400;
+  --gd-blue: #1b49b0;
+  --gd-graph-ink: #3a3a40;
+  --gd-focus: #0a5b66;
+  --gd-dark-shadow: 0 0 0;
+  --gd-shadow-raised: 0 1px 2px rgb(0 0 0 / 14%), 0 4px 10px rgb(0 0 0 / 7%);
+  --gd-backdrop: rgb(20 20 24 / 38%);
+}
+
+/* ------------------------------------------------------------------ Imagem, escuro: glass over the user's photo */
+.gd-app[data-bg="imagem"][data-theme="escuro"] {
+  color-scheme: dark;
+  --gd-window: #0b0b0d;
+  --gd-ink: #ffffff;
+  --gd-muted: #dedee4;
+  --gd-line: rgb(255 255 255 / 20%);
+  --gd-grid: rgb(255 255 255 / 20%);
+  --gd-rim: rgb(255 255 255 / 30%);
+  --gd-edge-light: rgb(255 255 255 / 42%);
+  --gd-edge-shade: rgb(0 0 0 / 38%);
+  --gd-gloss: rgb(255 255 255 / 10%);
+  --gd-frame: rgb(12 12 15 / 72%);
+  --gd-rail: rgb(12 12 15 / 76%);
+  --gd-card: rgb(22 22 27 / 55%);
+  --gd-card-light: rgb(130 130 142 / 18%);
+  --gd-raised: rgb(72 72 82 / 82%);
+  --gd-inner: rgb(255 255 255 / 11%);
+  --gd-pill: rgb(0 0 0 / 40%);
+  --gd-surface: #202024;
+  --gd-track: rgb(255 255 255 / 20%);
+  --gd-primary: #f4f4f5;
+  --gd-primary-ink: #0a0a0b;
+  --gd-pick: #f6f6f7;
+  --gd-pick-ink: #0a0a0b;
+  --gd-coral: #ff9c86;
+  --gd-teal: #7be3c8;
+  --gd-ochre: #f5c660;
+  --gd-blue: #9bbdff;
+  --gd-graph-ink: #ececef;
+  --gd-focus: #9aeedb;
+  --gd-dark-shadow: 6 6 10;
+  --gd-shadow-raised: inset 0 1px 0 rgb(255 255 255 / 18%);
+  --gd-backdrop: rgb(6 6 10 / 50%);
+}
+
+/* ------------------------------------------------------------------ Imagem, claro */
+.gd-app[data-bg="imagem"][data-theme="claro"] {
+  color-scheme: light;
+  --gd-window: #e9e9ec;
+  --gd-ink: #101012;
+  --gd-muted: #34343b;
+  --gd-line: rgb(0 0 0 / 15%);
+  --gd-grid: rgb(0 0 0 / 16%);
+  --gd-rim: rgb(255 255 255 / 60%);
+  --gd-edge-light: rgb(255 255 255 / 90%);
+  --gd-edge-shade: rgb(0 0 0 / 14%);
+  --gd-gloss: rgb(255 255 255 / 45%);
+  --gd-frame: rgb(250 250 252 / 68%);
+  --gd-rail: rgb(250 250 252 / 74%);
+  --gd-card: rgb(255 255 255 / 58%);
+  --gd-card-light: rgb(255 255 255 / 40%);
+  --gd-raised: rgb(255 255 255 / 90%);
+  --gd-inner: rgb(0 0 0 / 6.5%);
+  --gd-pill: rgb(255 255 255 / 65%);
+  --gd-surface: #f8f8fa;
+  --gd-track: rgb(0 0 0 / 15%);
+  --gd-primary: #131315;
+  --gd-primary-ink: #ffffff;
+  --gd-pick: #ffffff;
+  --gd-pick-ink: #101012;
+  --gd-coral: #a02f1c;
+  --gd-teal: #05604b;
+  --gd-ochre: #835000;
+  --gd-blue: #1a46a8;
+  --gd-graph-ink: #34343b;
+  --gd-focus: #0a5b66;
+  --gd-dark-shadow: 20 20 30;
+  --gd-shadow-raised: 0 1px 2px rgb(0 0 0 / 14%), 0 4px 10px rgb(0 0 0 / 7%);
+  --gd-backdrop: rgb(20 20 28 / 38%);
+}
+
+/* ------------------------------------------------------------------ Accessibility fallbacks */
+@media (forced-colors: active) {
+  .gd-app {
+    --gd-ink: CanvasText;
+    --gd-muted: CanvasText;
+    --gd-focus: Highlight;
+    --gd-coral: LinkText;
+    --gd-teal: Highlight;
+    --gd-ochre: CanvasText;
+    --gd-blue: LinkText;
+    --gd-graph-ink: CanvasText;
+    --gd-surface: Canvas;
+  }
+}

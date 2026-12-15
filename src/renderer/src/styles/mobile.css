@@ -1,0 +1,79 @@
+/*
+ * Phone layout (the panel opened in a phone's browser or installed from it). The desktop window is never narrower than
+ * 1024px, so nothing here touches it. Selectors start with .gd-app to win over the page stylesheets loaded later.
+ */
+
+/* Phone-only chrome: no native window buttons to clear, and the rail's quick actions live in each page's own buttons. */
+html[data-platform="web"] .gd-app .gd-drag { display: none; }
+
+@media (max-width: 760px) {
+  html, body { overscroll-behavior: none; }
+  .gd-app { --gd-chrome-h: 0px; font-size: 14px; -webkit-tap-highlight-color: transparent; }
+  .gd-app :where(input, select, textarea) { font-size: 16px; } /* below 16px iOS zooms the page on focus */
+
+  .gd-app .gd-surround {
+    inline-size: 100%;
+    padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 0 max(8px, env(safe-area-inset-left));
+  }
+
+  /* Top bar: logo and search on one line; settings live in the dock and the background switch in Configurações. */
+  .gd-app .gd-top { grid-template-columns: auto minmax(0, 1fr); min-block-size: 52px; gap: 8px; padding: 5px 8px 5px 8px; }
+  .gd-app .gd-brand > div:last-child, .gd-app .gd-top-actions, .gd-app .gd-kbd { display: none; }
+  .gd-app .gd-brand { padding-inline-start: 0; }
+
+  .gd-app .gd-rail { display: none; }
+
+  .gd-app .gd-stage-wrap { margin-block: 8px 0; }
+  .gd-app .gd-stage { border-radius: 26px 26px 0 0; border-end-start-radius: 0; border-end-end-radius: 0; }
+  .gd-app .gd-stage-scroll { padding: 18px 14px calc(104px + env(safe-area-inset-bottom)); -webkit-overflow-scrolling: touch; }
+
+  /* Dock: a tab bar fixed to the bottom, icon over label. */
+  .gd-app .gd-dock {
+    position: fixed; z-index: 30; translate: none; justify-content: space-around; gap: 2px;
+    inset-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
+    inset-block-end: max(8px, env(safe-area-inset-bottom));
+    border-radius: 26px; padding: 5px;
+  }
+  .gd-app .gd-dock a { flex: 1; flex-direction: column; gap: 3px; min-block-size: 54px; padding: 0 4px; font-size: 10.5px; border-radius: 21px; }
+  .gd-app .gd-dock a svg { inline-size: 20px; block-size: 20px; }
+  .gd-app .gd-toasts { inset-block-end: calc(92px + env(safe-area-inset-bottom)); }
+
+  .gd-app .gd-pop, .gd-app .gd-search-pop { max-block-size: min(60vh, 440px); }
+
+  /* Page headers and grids go to one column. */
+  .gd-app .gd-view-head { flex-direction: column; align-items: stretch; margin-block-end: 16px; }
+  .gd-app .gd-view-head h1 { font-size: 32px; }
+  .gd-app .gd-view-actions { justify-content: flex-start; }
+  .gd-app .gd-cols-2, .gd-app .gd-cols-3, .gd-app .gd-cols-4, .gd-app .gd-cols-main, .gd-app .gd-cols-auto { grid-template-columns: minmax(0, 1fr); }
+  .gd-app .gd-span-2 { grid-column: auto; }
+
+  /* Modals and drawers fill the screen like a sheet. */
+  .gd-app .gd-modal, .gd-app .gd-modal[data-size], .gd-app .gd-modal[data-kind="drawer"], .gd-app .gd-modal[data-kind="drawer"][data-size="lg"] {
+    max-inline-size: 100%; inline-size: 100%;
+  }
+  .gd-app .gd-modal-head { padding: 16px 16px 4px 18px; }
+  .gd-app .gd-modal-body { padding: 12px 18px 16px; }
+
+  /* Tables become a list of cards: text on the left, value and actions on the right. */
+  .gd-app .gd-table-wrap { overflow: visible; }
+  .gd-app .gd-table, .gd-app .gd-table tbody { display: block; inline-size: 100%; }
+  .gd-app .gd-table colgroup { display: none; }
+  .gd-app .gd-table thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .gd-app .gd-table tbody tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-auto-flow: dense; align-items: start;
+    column-gap: 12px; row-gap: 3px; padding: 12px 4px;
+  }
+  .gd-app .gd-table tbody tr + tr { border-block-start: 1px solid var(--gd-line); }
+  .gd-app .gd-table tbody tr + tr td { border-block-start: 0; }
+  .gd-app .gd-table tbody tr:hover td { background: transparent; }
+  .gd-app .gd-table td { display: block; grid-column: 1; min-inline-size: 0; padding: 0; text-align: start; font-size: 13px; }
+  .gd-app .gd-table td[data-numeric="true"], .gd-app .gd-table td[data-align="end"] { grid-column: 2; text-align: end; justify-self: end; }
+  .gd-app .gd-table td:empty { display: none; }
+
+  /* Pages */
+  .gd-app .fin-strip, .gd-app .cfg-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gd-app .fin-subtotals { grid-template-columns: minmax(0, 1fr); }
+  .gd-app .fin-search, .gd-app .fin-cat, .gd-app .gs-search { flex: 1 1 100%; max-inline-size: none; min-inline-size: 0; }
+  .gd-app .gs-grid { grid-template-columns: minmax(0, 1fr); }
+  .gd-app .cfg-code, .gd-app code { overflow-wrap: anywhere; }
+}

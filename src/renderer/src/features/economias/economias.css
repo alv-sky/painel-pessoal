@@ -1,0 +1,20 @@
+/* Economias: only what the kit does not cover. Colours come from the --gd-* tokens. */
+.eco-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.eco-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9.5em, auto) auto; align-items: center; gap: 12px; padding: 12px 4px; border-block-end: 1px solid var(--gd-line); }
+.eco-row:last-child { border-block-end: 0; }
+.eco-main { display: grid; gap: 4px; min-inline-size: 0; }
+.eco-name { font-size: 15px; }
+.eco-notes { font-size: 12.5px; opacity: .7; overflow-wrap: anywhere; }
+.eco-amount { text-align: end; font-size: 18px; letter-spacing: -.03em; white-space: nowrap; }
+.eco-actions { display: flex; gap: 2px; }
+
+/* Phone: name and bar on their own row, amount and actions below. */
+@media (max-width: 760px) {
+  .eco-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .eco-main { grid-column: 1 / -1; }
+  .eco-amount { text-align: start; grid-column: 1 / -1; }
+  .eco-actions { grid-column: 1 / -1; flex-wrap: wrap; }
+}
+
+.eco-hint { margin: 0; font-size: 12.5px; opacity: .75; }
+.eco-actions { align-items: center; }

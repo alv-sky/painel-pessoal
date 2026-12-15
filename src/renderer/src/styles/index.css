@@ -1,0 +1,15 @@
+/*
+ * Visual system adapted from "Glass Dashboard" by Automate Flows w/ Troy (21st.dev).
+ * MIT License. Copyright (c) Automate Flows w/ Troy.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+ * associated documentation files, to deal in the software without restriction, subject to the
+ * inclusion of this notice. The software is provided "as is", without warranty of any kind.
+ *
+ * Everything lives in `@layer components`, so Tailwind utilities (layer `utilities`) can still
+ * override any property, while unlayered page CSS overrides the kit.
+ */
+@import "tailwindcss";
+@import "./tokens.css" layer(components);
+@import "./shell.css" layer(components);
+@import "./kit.css" layer(components);
+@import "./mobile.css";
